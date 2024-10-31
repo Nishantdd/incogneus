@@ -24,7 +24,7 @@ export async function POST(request: Request) {
                 return Response.json({
                     status: 400,
                     success: false,
-                    message: "Email is already taken."
+                    message: "Email is already registered."
                 })
             }
             const expiryDate = new Date();
