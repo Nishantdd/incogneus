@@ -2,14 +2,14 @@ import 'next-auth'
 
 declare module 'next-auth' {
     interface User {
-        _id?: String,
+        _id?: string,
         isVerified?: boolean,
         isAcceptingMessages?: boolean,
         username?: string
     }
     interface Session{
         user: {
-            _id?: String,
+            _id?: string,
             isVerified?: boolean,
             isAcceptingMessages?: boolean,
             username?: string
