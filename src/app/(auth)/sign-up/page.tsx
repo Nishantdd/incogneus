@@ -1,7 +1,7 @@
 'use client'
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { useDebounceValue } from "usehooks-ts";
+import { useDebounceValue, useDebounceCallback } from "usehooks-ts";
 import * as z from "zod";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -19,7 +19,7 @@ const page = () => {
     const [isCheckingUsername, setIsCheckingUsername] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     
-    const debouncedUsername = useDebounceValue(username, 300);
+    const debounced = useDebounceCallback(setUsername, 500);
     const { toast } = useToast();
     const router = useRouter();
 
@@ -35,10 +35,10 @@ const page = () => {
 
     useEffect(() => {
         const checkUsernameUnique = async () => {
-            if(debouncedUsername){
+            setUsernameMessage('');
+            if(username){
                 setIsCheckingUsername(true);
-                setUsernameMessage('');
-                await fetch(`/api/check-username-unique?username=${debouncedUsername}`)
+                await fetch(`/api/check-username-unique?username=${username}`)
                     .then(res => res.json())
                     .then(res => {
                         const success = res.status >= 100 && res.status < 500 && res.message;
@@ -49,7 +49,7 @@ const page = () => {
             }
         }
         checkUsernameUnique();
-    }, [debouncedUsername])
+    }, [username])
     
     const onSubmit = async (data: z.infer<typeof signUpSchema>) => {
         setIsSubmitting(true);
@@ -94,10 +94,14 @@ const page = () => {
                                         {...field}
                                         onChange={(e: any) => {
                                             field.onChange(e)
-                                            setUsername(e.target.value)
+                                            debounced(e.target.value)
                                         }}
                                     />
                                 </FormControl>
+                                {isCheckingUsername && <Loader2 size={20} className="animate-spin" />}
+                                <p className={`text-sm ${usernameMessage.includes('unique') ? 'text-green-500' : 'text-red-500'}`}>
+                                    {usernameMessage}
+                                </p>
                                 <FormMessage />
                                 </FormItem>
                             )}
