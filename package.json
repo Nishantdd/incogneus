@@ -10,6 +10,10 @@
   },
   "dependencies": {
     "@ai-sdk/groq": "^0.0.3",
+    "@hookform/resolvers": "^3.9.1",
+    "@radix-ui/react-label": "^2.1.0",
+    "@radix-ui/react-slot": "^1.1.0",
+    "@radix-ui/react-toast": "^1.2.2",
     "@react-email/components": "^0.0.25",
     "ai": "^3.4.33",
     "bcryptjs": "^2.4.3",
@@ -22,9 +26,11 @@
     "react": "^18",
     "react-dom": "^18",
     "react-email": "^1.10.1",
+    "react-hook-form": "^7.53.2",
     "resend": "^4.0.0",
     "tailwind-merge": "^2.5.4",
     "tailwindcss-animate": "^1.0.7",
+    "usehooks-ts": "^3.1.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
