@@ -1,13 +1,23 @@
 import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/model/User";
 import bcrypt from "bcryptjs";
+import { signUpSchema } from "@/schemas/signUpSchema";
 import { sendVerificationEmail } from "@/helpers/sendVerificationEmail";
 
 export async function POST(request: Request) {
     await dbConnect()
-
     try {
+        
         const { username, email, password } = await request.json()
+        const result = signUpSchema.safeParse({ username, email, password })
+        if(!result.success){
+            return Response.json({
+                status: 400,
+                success: false,
+                message: 'Invalid input parameters'
+            })
+        }
+
         const verifiedUser = await UserModel.findOne({username, isVerified: true})
         if(verifiedUser){
             return Response.json({
