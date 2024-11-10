@@ -3,6 +3,7 @@ import UserModel from "@/model/User";
 import { authOptions } from "../auth/[...nextauth]/options";
 import { getServerSession } from "next-auth";
 import { User } from "next-auth";
+import mongoose from "mongoose";
 
 export async function POST(request: Request) {
     await dbConnect();
@@ -65,7 +66,7 @@ export async function GET(request: Request){
     }
 
     try{
-        const userId = user._id;
+        const userId = new mongoose.Types.ObjectId(user._id);
         const foundUser = await UserModel.findOne(userId).lean();
         if(!foundUser){
             return Response.json({
