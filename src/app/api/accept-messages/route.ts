@@ -79,7 +79,7 @@ export async function GET(request: Request){
         return Response.json({
             status: 200,
             success: true,
-            isAcceptingMessages: foundUser.isAcceptingMessage
+            isAcceptingMessage: foundUser.isAcceptingMessage
         })
     } catch(err) {
         console.log("Error in fetching message accpetance status : ", err);
