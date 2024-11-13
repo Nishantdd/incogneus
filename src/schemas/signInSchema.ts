@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
 export const singInSchema = z.object({
-    identified: z.string(),
+    identifier: z.string(),
     password: z.string()
 })

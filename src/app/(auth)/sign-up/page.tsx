@@ -141,7 +141,7 @@ const page = () => {
                                     <>
                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Please wait
                                     </>
-                                ) : ('Signup')
+                                ) : ('Next')
                             }
                         </Button>
                     </form>
@@ -149,7 +149,7 @@ const page = () => {
                 <div className="text-center mt-4">
                     <p>
                         Already a member?{' '}
-                        <Link href="/sign-in" className="text-blue-600 hover:text-blue-800">
+                        <Link href="/sign-in" className="hover:text-[#C73659] transition-all">
                             Sign in
                         </Link>
                     </p>
