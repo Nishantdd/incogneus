@@ -26,6 +26,14 @@ export async function POST(request: Request){
             })
         }
 
+        if(user.isVerified){
+            return Response.json({
+                status: 200,
+                success: true,
+                message: "User already verified"
+            })
+        }
+
         const isCodeValid = user.verifyCode === code;
         const isCodeNotExpired = new Date(user.verifyCodeExpiry) > new Date();
         if(isCodeValid && isCodeNotExpired){
