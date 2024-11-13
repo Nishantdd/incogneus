@@ -30,9 +30,6 @@ const page = () => {
 
     const form = useForm<z.infer<typeof acceptMessagesSchema>>({
         resolver: zodResolver(acceptMessagesSchema),
-        defaultValues: {
-            acceptMessages: false
-        }
     })
     const { register, watch, setValue } = form;
     const acceptMessages = watch('acceptMessages');
@@ -62,18 +59,15 @@ const page = () => {
         await fetch('/api/get-messages')
             .then(res => res.json())
             .then(res => {
-                if (res.status > 100 && res.status < 400) {
+                const success = res.status > 100 && res.status < 400;
+                if(success){
                     setMessages(res.messages);
-                    if (refresh) {
-                        toast({
-                            title: 'Refreshed Messages',
-                            description: 'Showing latest messages'
-                        })
-                    }
-                } else {
+                }
+                if(refresh){
                     toast({
-                        title: 'Failed',
-                        description: res.message
+                        title: success ? 'Refreshed Messages' : 'Failed to refresh messages',
+                        description: success ? 'Showing latest messages' : res.message,
+                        variant: success ? 'default' : 'destructive'
                     })
                 }
             })

@@ -9,7 +9,6 @@ export async function GET(request: Request) {
     await dbConnect();
     const session = await getServerSession(authOptions);
     const user: User | undefined = session?.user;
-
     if(!user){
         return Response.json({
             status: 401,
@@ -31,7 +30,7 @@ export async function GET(request: Request) {
             return Response.json({
                 status: 401,
                 success: false,
-                message: "User not found"
+                message: userMessages ? "No messages received" : "User not found"
             })
         }
 
