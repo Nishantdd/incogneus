@@ -11,7 +11,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { Loader2, RefreshCcw } from 'lucide-react';
+import { RefreshCcw } from 'lucide-react';
 import MessageCard from '@/components/MessageCard';
 import { User } from 'next-auth';
 import { Input } from '@/components/ui/input';
