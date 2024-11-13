@@ -54,7 +54,7 @@ const page = () => {
         }
 
         if (result?.url) {
-            router.replace('/sign-in')
+            router.replace('/dashboard')
         }
         setIsSubmitting(false);
     }
