@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster"
 import ConditionalNavbar from "@/components/ConditionalNavbar";
 import Sidebar from "@/components/Sidebar";
 import ThemeProvider from "@/components/ThemeProvider";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const geistSans = localFont({
     src: "./fonts/GeistVF.woff",
@@ -41,6 +42,7 @@ export default function RootLayout({
                         <Sidebar />
                     </div>
                 </body>
+                <SpeedInsights/>
             </AuthProvider>
         </ThemeProvider>
     );
