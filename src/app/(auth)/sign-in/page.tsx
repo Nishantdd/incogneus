@@ -112,7 +112,7 @@ const page = () => {
                 <div className="text-center mt-4">
                     <p>
                         Not a member?{' '}
-                        <Link href="/sign-in" className="hover:text-[#C73659] transition-all">
+                        <Link href="/sign-up" className="hover:text-[#C73659] transition-all">
                             Sign up
                         </Link>
                     </p>
