@@ -5,6 +5,7 @@ import AuthProvider from "@/context/AuthProvider";
 import { Toaster } from "@/components/ui/toaster"
 import ConditionalNavbar from "@/components/ConditionalNavbar";
 import Sidebar from "@/components/Sidebar";
+import ThemeProvider from "@/components/ThemeProvider";
 
 const geistSans = localFont({
     src: "./fonts/GeistVF.woff",
@@ -28,7 +29,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="dark">
+        <ThemeProvider>
             <AuthProvider>
                 <body
                     className={`${geistSans.variable} ${geistMono.variable} antialiased font-[family-name:var(--font-geist-sans)]`}
@@ -41,6 +42,6 @@ export default function RootLayout({
                     </div>
                 </body>
             </AuthProvider>
-        </html>
+        </ThemeProvider>
     );
 }
