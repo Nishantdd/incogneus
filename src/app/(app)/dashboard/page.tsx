@@ -30,6 +30,9 @@ const page = () => {
 
     const form = useForm<z.infer<typeof acceptMessagesSchema>>({
         resolver: zodResolver(acceptMessagesSchema),
+        defaultValues: {
+            acceptMessages: true
+        }
     })
     const { register, watch, setValue } = form;
     const acceptMessages = watch('acceptMessages');
