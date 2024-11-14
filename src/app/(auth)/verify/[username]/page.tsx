@@ -6,12 +6,12 @@ import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react'
 import { useForm } from 'react-hook-form';
 import { Button } from "@/components/ui/button"
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage, } from "@/components/ui/form"
+import { Form, FormControl, FormDescription, FormField, FormItem, FormMessage, } from "@/components/ui/form"
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, } from "@/components/ui/input-otp"
 import { z } from 'zod';
 import { Loader2 } from 'lucide-react';
 
-const page = () => {
+const Verify = () => {
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const router = useRouter();
@@ -103,4 +103,4 @@ const page = () => {
     )
 }
 
-export default page
+export default Verify

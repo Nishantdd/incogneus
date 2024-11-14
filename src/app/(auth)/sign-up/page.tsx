@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input"
 import { Loader2 } from "lucide-react";
 
-const page = () => {
+const SignUp = () => {
     const [username, setUsername] = useState('');
     const [usernameMessage, setUsernameMessage] = useState('')
     const [isCheckingUsername, setIsCheckingUsername] = useState(false);
@@ -92,7 +92,7 @@ const page = () => {
                                 <FormControl>
                                     <Input placeholder="Enter your username"
                                         {...field}
-                                        onChange={(e: any) => {
+                                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                                             field.onChange(e)
                                             debounced(e.target.value)
                                         }}
@@ -159,4 +159,4 @@ const page = () => {
     )
 }
 
-export default page
+export default SignUp

@@ -16,7 +16,7 @@ import MessageCard from '@/components/MessageCard';
 import { User } from 'next-auth';
 import { Input } from '@/components/ui/input';
 
-const page = () => {
+const Dashboard = () => {
     const [messages, setMessages] = useState<Message[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isSwitchLoading, setIsSwitchLoading] = useState(false);
@@ -54,7 +54,7 @@ const page = () => {
             })
             .catch(err => console.log(err))
             .finally(() => setIsSwitchLoading(false));
-    }, [setValue])
+    }, [setValue, toast])
 
     const fetchMessages = useCallback(async (refresh: boolean = false) => {
         setIsLoading(true);
@@ -76,7 +76,7 @@ const page = () => {
             })
             .catch(err => console.log(err))
             .finally(() => setIsLoading(false));
-    }, [setIsLoading, setMessages])
+    }, [setIsLoading, setMessages, toast])
 
     useEffect(() => {
         if (!session || !session.user) return;
@@ -165,7 +165,7 @@ const page = () => {
             </Button>
             <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
                 {messages.length > 0 ? (
-                    messages.map((message, index) => (
+                    messages.map((message) => (
                         <MessageCard
                             key={message._id as React.Key}
                             message={message}
@@ -180,4 +180,4 @@ const page = () => {
     )
 }
 
-export default page
+export default Dashboard

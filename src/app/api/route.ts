@@ -1,3 +1,3 @@
-export async function GET(req: Request) {
-    return Response.json("Api is up 😎")
+export async function GET(request: Request) {
+    return Response.json("Api is up!")
 }

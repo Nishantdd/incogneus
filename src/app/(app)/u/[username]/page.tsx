@@ -14,7 +14,7 @@ import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-const page = () => {
+const PublicLink = () => {
     const [isSending, setIsSending] = useState(false);
     const [messages, setMessages] = useState<string[]>(["If you could travel anywhere in the world right now, where would you go?", "What's the best advice you've ever received, and from whom?", "What's something you're looking forward to doing in the next year?"]);
     const [isSuggesting, setIsSuggesting] = useState(false);
@@ -129,4 +129,4 @@ const page = () => {
     )
 }
 
-export default page
+export default PublicLink

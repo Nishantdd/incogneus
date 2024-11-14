@@ -57,6 +57,13 @@ export async function POST(request: Request) {
                 isAcceptingMessage: true,
                 messages: []
             })
+            if(!newUser){
+                return Response.json({
+                    status: 500,
+                    success: false,
+                    message: "Failed to register user"
+                })
+            }
         }
 
         // send verification email
