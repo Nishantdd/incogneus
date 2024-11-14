@@ -3,7 +3,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import AuthProvider from "@/context/AuthProvider";
 import { Toaster } from "@/components/ui/toaster"
-import Navbar from "@/components/Navbar";
+import ConditionalNavbar from "@/components/ConditionalNavbar";
+import Sidebar from "@/components/Sidebar";
 
 const geistSans = localFont({
     src: "./fonts/GeistVF.woff",
@@ -32,9 +33,12 @@ export default function RootLayout({
                 <body
                     className={`${geistSans.variable} ${geistMono.variable} antialiased font-[family-name:var(--font-geist-sans)]`}
                 >
-                    <Navbar />
+                    <ConditionalNavbar />
                     {children}
                     <Toaster />
+                    <div className="absolute bottom-5 left-5">
+                        <Sidebar />
+                    </div>
                 </body>
             </AuthProvider>
         </html>
