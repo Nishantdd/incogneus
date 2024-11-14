@@ -1,9 +1,6 @@
 import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/model/User";
 import { Message } from "@/model/User";
-import { authOptions } from "../auth/[...nextauth]/options";
-import { getServerSession } from "next-auth";
-import { User } from "next-auth";
 
 export async function POST(request: Request){
     await dbConnect();
@@ -34,7 +31,7 @@ export async function POST(request: Request){
         return Response.json({
             status: 200,
             success: true,
-            messages: "Message sent successfully"
+            message: "Message sent successfully"
         })
     } catch(err) {
         console.log("An unexpected error occured: ", err);

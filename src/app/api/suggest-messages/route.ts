@@ -23,7 +23,7 @@ export async function GET(request: Request){
         return Response.json({
             status: 500,
             success: false,
-            message: "Error occured while fetching groq responses"
+            message: "Error occured while fetching questions"
         })
     }
 }
