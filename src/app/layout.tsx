@@ -36,7 +36,7 @@ export default function RootLayout({
                     <ConditionalNavbar />
                     {children}
                     <Toaster />
-                    <div className="absolute bottom-5 left-5">
+                    <div className="fixed bottom-5 left-5">
                         <Sidebar />
                     </div>
                 </body>
