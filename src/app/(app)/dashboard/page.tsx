@@ -104,9 +104,11 @@ const page = () => {
             .catch(err => console.log(err))
     }
     
-    const { username } = session?.user as User ?? { username: null }
+    const { username } = session?.user as User ?? { username: "" }
     const profileUrl = useMemo(() => {
-        return `${window.location.protocol}//${window.location.host}/u/${username}`
+        if(typeof window !== 'undefined' && typeof window.location !== 'undefined'){
+            return `${window?.location?.protocol}//${window?.location?.host}/u/${username}`
+        } else return "";
     }, [username])
 
     const copyToClipboard = () => {
@@ -126,7 +128,7 @@ const page = () => {
             <h1 className="text-4xl font-bold mb-4">User Dashboard</h1>
 
             <div className="mr-6 mb-8">
-                <h2 className="text-lg font-semibold mb-2">Copy Your Unique Link</h2>{' '}
+                <h2 className="text-lg font-semibold mb-2">Create Your Unique Link</h2>{' '}
                 <div className="flex items-center">
                     <Input
                         type='text'
@@ -146,7 +148,7 @@ const page = () => {
                     disabled={isSwitchLoading}
                 />
                 <span className="ml-2">
-                    Accept Messages: {acceptMessages ? 'On' : 'Off'}
+                    Accept Feedbacks: {acceptMessages ? 'On' : 'Off'}
                 </span>
             </div>
             <Separator />

@@ -1,10 +1,11 @@
 'use client'
-import { Card, CardDescription, CardHeader, CardTitle, } from "@/components/ui/card";
+import { Card, CardFooter, CardHeader, CardTitle, } from "@/components/ui/card";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger, } from "@/components/ui/alert-dialog";
 import { Button } from "./ui/button";
 import { X } from "lucide-react";
 import { Message } from "@/model/User";
 import { useToast } from "@/hooks/use-toast";
+import dayjs from "dayjs";
 import React from "react";
 
 type MessageCardProps = {
@@ -14,15 +15,14 @@ type MessageCardProps = {
 
 const MessageCard = ({ message, onMessageDelete }: MessageCardProps) => {
     const { toast } = useToast();
-    
+
     const handleDeleteConfirm = async () => {
-        // TODO: Implement delete-message api
         await fetch(`/api/delete-message/${message._id}`, {
             method: 'DELETE'
         })
             .then(res => res.json())
             .then(res => {
-                if (res.status > 100 && res.status < 400) {
+                if (res.status <= 100 || res.status >= 400) {
                     toast({
                         title: 'Message not deleted',
                         variant: 'destructive'
@@ -39,18 +39,18 @@ const MessageCard = ({ message, onMessageDelete }: MessageCardProps) => {
     }
 
     return (
-        <Card>
+        <Card className="relative py-9">
             <CardHeader>
+                <CardTitle>{message.content}</CardTitle>
                 <AlertDialog>
                     <AlertDialogTrigger asChild>
-                        <Button variant="destructive"><X className="w-5 h-5" /></Button>
+                        <Button variant="ghost" className="absolute top-1 right-2" size='sm'><X size={2} /></Button>
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                         <AlertDialogHeader>
                             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                             <AlertDialogDescription>
-                                This action cannot be undone. This will permanently delete your
-                                account and remove your data from our servers.
+                                This action cannot be undone. This will permanently delete this feedback and remove it from our servers.
                             </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
@@ -59,10 +59,12 @@ const MessageCard = ({ message, onMessageDelete }: MessageCardProps) => {
                         </AlertDialogFooter>
                     </AlertDialogContent>
                 </AlertDialog>
-                {/* TODO: Change card title and Card description */}
-                <CardTitle>Card Title</CardTitle>
-                <CardDescription>Card Description</CardDescription>
             </CardHeader>
+            <CardFooter>
+                <div className="text-sm">
+                    {dayjs(message.createdAt).format('MMM D, YYYY h:mm A')}
+                </div>
+            </CardFooter>
         </Card>
     )
 }
