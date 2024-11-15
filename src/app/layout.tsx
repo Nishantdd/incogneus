@@ -5,7 +5,7 @@ import AuthProvider from "@/context/AuthProvider";
 import { Toaster } from "@/components/ui/toaster"
 import ConditionalNavbar from "@/components/ConditionalNavbar";
 import Sidebar from "@/components/Sidebar";
-import ThemeProvider from "@/components/ThemeProvider";
+import { Providers } from "./providers";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const geistSans = localFont({
@@ -30,20 +30,22 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <ThemeProvider>
+        <html lang="en" suppressHydrationWarning>
             <AuthProvider>
                 <body
                     className={`${geistSans.variable} ${geistMono.variable} antialiased font-[family-name:var(--font-geist-sans)]`}
                 >
-                    <ConditionalNavbar />
-                    {children}
-                    <Toaster />
-                    <div className="fixed bottom-5 left-5">
-                        <Sidebar />
-                    </div>
+                    <Providers>
+                        <ConditionalNavbar />
+                        {children}
+                        <Toaster />
+                        <div className="fixed bottom-5 left-5">
+                            <Sidebar />
+                        </div>
+                        <SpeedInsights />
+                    </Providers>
                 </body>
-                <SpeedInsights/>
             </AuthProvider>
-        </ThemeProvider>
+        </html>
     );
 }
