@@ -8,7 +8,7 @@ import { acceptMessagesSchema } from '@/schemas/acceptMessageSchema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { RefreshCcw } from 'lucide-react';
@@ -17,12 +17,25 @@ import { User } from 'next-auth';
 import { Input } from '@/components/ui/input';
 
 const Dashboard = () => {
+    const [mounted, setMounted] = useState(false);
     const [messages, setMessages] = useState<Message[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isSwitchLoading, setIsSwitchLoading] = useState(false);
+    const [profileUrl, setProfileUrl] = useState('');
     const router = useRouter();
     const { toast } = useToast();
     const { data: session } = useSession();
+
+    useEffect(() => {
+        setMounted(true);
+        if (!session || !session.user) {
+            router.replace('/sign-in');
+        }
+        if (session?.user) {
+            const { username } = session.user as User;
+            setProfileUrl(`${window.location.protocol}//${window.location.host}/u/${username}`);
+        }
+    }, [session, router]);
 
     const handleDeleteMessage = (messageId: string) => {
         setMessages(messages.filter(message => message._id !== messageId));
@@ -104,13 +117,6 @@ const Dashboard = () => {
             .catch(err => console.log(err))
     }
     
-    const { username } = session?.user as User ?? { username: "" }
-    const profileUrl = useMemo(() => {
-        if(typeof window !== 'undefined' && typeof window.location !== 'undefined'){
-            return `${window?.location?.protocol}//${window?.location?.host}/u/${username}`
-        } else return "";
-    }, [username])
-
     const copyToClipboard = () => {
         navigator.clipboard.writeText(profileUrl);
         toast({
@@ -119,8 +125,8 @@ const Dashboard = () => {
         })
     }
     
-    if (!session || !session.user) {
-        router.replace('/sign-in');
+    if (!mounted) {
+        return null;
     }
     
     return (
