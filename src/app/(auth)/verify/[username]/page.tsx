@@ -40,7 +40,7 @@ const Verify = () => {
                     description: res.message,
                     variant: success ? 'default' : 'destructive',
                 })
-                success && router.replace(`/home`)
+                success && router.replace(`/`)
             })
             .catch(err => console.log(err))
             .finally(() => setIsSubmitting(false));
