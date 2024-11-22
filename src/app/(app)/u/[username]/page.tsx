@@ -30,7 +30,7 @@ const PublicLink = () => {
 
     const handleSuggestions = async () => {
         setIsSuggesting(true);
-        await fetch('/api/suggest-messages')
+        await fetch('/api/suggest-messages', {cache: 'no-store'})
             .then(res => res.json())
             .then(res => {
                 if (res.status <= 100 || res.status >= 400) {
